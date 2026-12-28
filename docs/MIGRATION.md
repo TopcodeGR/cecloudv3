@@ -1,3 +1,16 @@
+# From the admin app
+
+Users → **Μεταφορά παλιών δεδομένων / Migrate old data**: choose the source, run **Check without saving**, then
+**Migrate**. It runs the importers described below in the web application, so everything said about them holds
+(only what is missing, sources only read). The import continues when the dialog is closed; a restart or deploy
+stops it, and the next run completes it.
+
+A source can be chosen when the server has its settings: `LEGACY_DB_URL` (v2; with `LEGACY_DB_USERNAME` and
+`LEGACY_DB_PASSWORD` for a JDBC URL) or `OLD_DB_URL` (oldest version;
+`OLD_DB_USERNAME` and `OLD_DB_PASSWORD` default to the application's own database login), plus the keys of the old bucket
+(`LEGACY_S3_*`, by default the `S3_*` keys). In development v2 defaults to the local copy `cecloud_legacy`.
+`deploy/app.yaml` sets `OLD_DB_URL` (database `cecloud` on the same cluster) and not `LEGACY_DB_URL`.
+
 # Migrating CE Cloud v2 data and files
 
 `scripts/migrate-v2.sh` brings over what is missing from v2 and can be run again while v2 is still in use. The
@@ -72,17 +85,19 @@ Run it with the production settings (`DB_*`, `S3_*` pointing at `ce-cloud-v3`) p
 
 588 objects in `ce-cloud-v3` (94 MB of documents). Nothing in `ce-cloud-s3` was changed.
 
-# Importing from the oldest CE Cloud (MongoDB)
+# Importing from the oldest CE Cloud (database `cecloud`)
 
-`scripts/migrate-old.sh` brings over what is missing from the oldest version (Node + MongoDB, files in
+`scripts/migrate-old.sh` brings over what is missing from the oldest version (Node, files in
 `ce-cloud-s3` under `legacy/drive/`). It can be run again whenever that version has new data.
+That application moved from MongoDB to PostgreSQL in December 2026 and kept its ids, so records imported from
+MongoDB are not imported twice. MongoDB is no longer read.
 
 ```bash
 scripts/migrate-old.sh --dry-run    # report only, saves nothing: start here
 scripts/migrate-old.sh              # import; options: --no-files, --max-files N
 ```
 
-It needs `OLD_MONGO_URI`, `S3_*` and `LEGACY_S3_*` in `.env.local`. It writes to the dev database, or to
+It needs `OLD_DB_URL` (`OLD_DB_USERNAME`, `OLD_DB_PASSWORD`; the local copy is `127.0.0.1:5448/cecloud`), `S3_*` and `LEGACY_S3_*` in `.env.local`. It writes to the dev database, or to
 `DB_URL` / `DB_USERNAME` / `DB_PASSWORD` when `DB_URL` is set. In production the jar can also be run directly
 with `--spring.profiles.active=migration-old` and the same variables.
 
@@ -93,8 +108,8 @@ with `--spring.profiles.active=migration-old` and the same variables.
   number or phone; products by name, legal act and standards; files by product, category and size. An account
   with a known username but a different business name is left out until it is confirmed with
   `OLD_ACCOUNT_LINKS=oldUserId=manufacturerId,...`.
-- **Read only at the source.** The old database is only queried (its plain-text passwords are excluded from the
-  query) and the old bucket is only listed and read. New logins get a random password: set one in the admin app.
+- **Read only at the source.** The old database is only queried (its password column is never
+  selected) and the old bucket is only listed and read. New logins get a random password: set one in the admin app.
 - **All or nothing** for the database step; files follow one by one, and the next run completes what failed.
 - The report `migration-reports/old-import-<time>.md` lists by old id everything that was left out.
 

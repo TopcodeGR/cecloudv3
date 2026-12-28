@@ -64,6 +64,14 @@ public abstract class IntegrationTest {
         r.add("app.bootstrap-admin.password", () -> ADMIN_PASSWORD);
         r.add("app.public-base-url", () -> "https://cecloud.test");
         r.add("app.migration.report-dir", () -> BLOBS.resolve("migration-reports").toString());
+        // the v2 source is the database that MigrationTest creates; no buckets, no oldest version
+        r.add("app.migration.source-url", () -> databaseUrl("legacy_fixture"));
+        r.add("app.migration.source-username", IntegrationTest::databaseUser);
+        r.add("app.migration.source-password", IntegrationTest::databasePassword);
+        r.add("app.migration.copy-files", () -> "false");
+        r.add("app.migration.legacy-s3.access-key", () -> "test");
+        r.add("app.migration.legacy-s3.secret-key", () -> "test");
+        r.add("app.old-migration.source-url", () -> "");
         r.add("app.old-migration.report-dir", () -> BLOBS.resolve("migration-reports").toString());
         r.add("app.terms.url", () -> "http://127.0.0.1:" + TERMS.getAddress().getPort() + "/terms.html");
     }

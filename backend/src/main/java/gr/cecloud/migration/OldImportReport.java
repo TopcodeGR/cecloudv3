@@ -29,6 +29,10 @@ public final class OldImportReport {
         return outcomes.getOrDefault(outcome, 0L);
     }
 
+    public synchronized Map<String, Long> outcomes() {
+        return new TreeMap<>(outcomes);
+    }
+
     public synchronized List<MigrationReport.Issue> issues() {
         return Collections.unmodifiableList(new ArrayList<>(issues));
     }

@@ -18,3 +18,10 @@ app:
   storage:
     type: ${STORAGE_TYPE:filesystem}
     fs-root: ../data/blobs
+  migration:
+    source-url: ${LEGACY_DB_URL:jdbc:postgresql://127.0.0.1:5447/cecloud_legacy}
+    source-username: ${LEGACY_DB_USERNAME:cecloud}
+    source-password: ${LEGACY_DB_PASSWORD:cecloud-dev}
+    report-dir: ${MIGRATION_REPORT_DIR:../migration-reports}
+  old-migration:
+    report-dir: ${MIGRATION_REPORT_DIR:../migration-reports}

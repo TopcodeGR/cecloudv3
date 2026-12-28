@@ -13,7 +13,8 @@ interface Group { code: string; categories: { category: DocCategory; documents: 
 
 /**
  * The technical file of a product, by category. Who may upload or delete in a category comes from the server
- * (rule file: the consultancy's categories vs the manufacturer's own).
+ * (rule file: the consultancy's categories vs the manufacturer's own). A category without files is listed only
+ * for those who may upload to it: the administrator sees all of them.
  */
 @Component({
   selector: 'app-technical-file',
@@ -97,9 +98,11 @@ export class TechnicalFileComponent {
     if (!f) return [];
     const groups: Group[] = [];
     for (const c of f.categories) {
+      const documents = f.documents.filter(d => d.categoryCode === c.code);
+      if (!documents.length && !c.canUpload) continue;
       let g = groups.find(x => x.code === c.group);
       if (!g) groups.push(g = { code: c.group, categories: [] });
-      g.categories.push({ category: c, documents: f.documents.filter(d => d.categoryCode === c.code) });
+      g.categories.push({ category: c, documents });
     }
     return groups;
   });

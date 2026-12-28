@@ -264,6 +264,67 @@ class MigrationTest extends IntegrationTest {
         session().loggedIn(known.username(), known.password());
     }
 
+    @Test
+    @Order(9)
+    void theAdministratorChecksAndImportsFromTheApp() throws InterruptedException {
+        String userId = "a0000000-0000-0000-0000-000000000006";
+        legacy.sql("insert into cecloudv2_user values ('" + userId + "', 'from-the-app', 'x', true)").update();
+        legacy.sql("insert into account (id, userid, business_name) values (900006, '" + userId + "', 'ΑΠΟ ΤΗΝ ΕΦΑΡΜΟΓΗ')").update();
+        Session admin = admin();
+
+        var check = runFromApp(admin, true);
+        assertThat(check.get("state").asString()).isEqualTo("DONE");
+        assertThat(added(check, "manufacturer")).isEqualTo(1);
+        assertThat(count("select count(*) from manufacturer where legacy_id = 900006")).isZero();
+
+        var done = runFromApp(admin, false);
+        assertThat(done.get("state").asString()).isEqualTo("DONE");
+        assertThat(done.get("dryRun").asBoolean()).isFalse();
+        assertThat(added(done, "manufacturer")).isEqualTo(1);
+        assertThat(count("select count(*) from manufacturer where legacy_id = 900006")).isEqualTo(1);
+
+        assertThat(added(runFromApp(admin, false), "manufacturer")).isZero();
+    }
+
+    @Test
+    @Order(10)
+    void onlyAdministratorsAndOnlyConfiguredSources() {
+        String path = "/api/admin/migration";
+        var body = Map.of("source", "V2", "dryRun", true);
+        assertThat(session().get(path).status()).isEqualTo(401);
+        assertThat(session().post(path, body).status()).isEqualTo(401);
+        Client c = newClient(admin());
+        Session client = session().loggedIn(c.username(), c.password());
+        assertThat(client.get(path).status()).isEqualTo(403);
+        assertThat(client.post(path, body).status()).isEqualTo(403);
+        var old = admin().post(path, Map.of("source", "OLD", "dryRun", true));
+        assertThat(old.status()).isEqualTo(422);
+        assertThat(old.json().get("code").asString()).isEqualTo("migration.notConfigured");
+        // an import is never started because the choice was left out
+        assertThat(admin().post(path, Map.of("source", "V2")).status()).isEqualTo(400);
+    }
+
+    private tools.jackson.databind.JsonNode runFromApp(Session admin, boolean dryRun) throws InterruptedException {
+        expect(202, admin.post("/api/admin/migration", Map.of("source", "V2", "dryRun", dryRun)));
+        for (int i = 0; i < 300; i++) {
+            var run = expect(200, admin.get("/api/admin/migration")).json().get("run");
+            if (!run.get("state").asString().equals("RUNNING")) {
+                return run;
+            }
+            Thread.sleep(100);
+        }
+        throw new AssertionError("the import did not finish");
+    }
+
+    private static long added(tools.jackson.databind.JsonNode run, String entity) {
+        for (var row : run.get("rows")) {
+            if (row.get("entity").asString().equals(entity)) {
+                return row.get("added").asLong();
+            }
+        }
+        return 0;
+    }
+
     private long count(String sql) {
         return jdbc.sql(sql).query(Long.class).single();
     }

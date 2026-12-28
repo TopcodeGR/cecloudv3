@@ -88,14 +88,20 @@ public class LegacyImporter {
 
     /** Runs against the configured legacy database (profile migration). */
     public MigrationReport run() {
-        return run(JdbcClient.create(source(props)), props.dryRun());
+        return run(props.dryRun());
     }
 
-    /** The v2 database, in sessions that refuse to write. */
-    static DriverManagerDataSource source(MigrationProperties props) {
-        String url = props.sourceUrl();
-        String username = props.sourceUsername();
-        String password = props.sourcePassword();
+    /** The same, with the choice between check and import made by the caller (admin app). */
+    public MigrationReport run(boolean dryRun) {
+        return run(JdbcClient.create(source(props)), dryRun);
+    }
+
+    private static DriverManagerDataSource source(MigrationProperties props) {
+        return source(props.sourceUrl(), props.sourceUsername(), props.sourcePassword());
+    }
+
+    /** An old database (JDBC URL, or postgresql://user:password@host:port/database), in sessions that refuse to write. */
+    static DriverManagerDataSource source(String url, String username, String password) {
         if (!url.startsWith("jdbc:")) {
             URI uri = URI.create(url);
             String[] user = uri.getRawUserInfo().split(":", 2);

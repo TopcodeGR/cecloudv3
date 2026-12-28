@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -12,6 +13,7 @@ import { I18n } from '../../core/i18n';
 import { ClientRow, Page } from '../../core/models';
 import { Dialogs } from '../../shared/dialogs';
 import { ListPage } from '../../shared/list-page';
+import { MigrationDialog } from './migration-dialog';
 
 /** The administrator's client list (legacy "Χρήστες"): logins and their business details. */
 @Component({
@@ -21,7 +23,10 @@ import { ListPage } from '../../shared/list-page';
     <div class="page">
       <div class="page-header">
         <h1>{{ i18n.t('clients.title') }}</h1>
-        <button mat-flat-button class="btn-gradient" (click)="create()"><mat-icon>person_add</mat-icon>{{ i18n.t('clients.new') }}</button>
+        <div class="actions">
+          <button mat-stroked-button (click)="migrate()"><mat-icon>move_to_inbox</mat-icon>{{ i18n.t('migration.open') }}</button>
+          <button mat-flat-button class="btn-gradient" (click)="create()"><mat-icon>person_add</mat-icon>{{ i18n.t('clients.new') }}</button>
+        </div>
       </div>
       <section class="card">
         <div class="filters">
@@ -71,6 +76,7 @@ export class ClientsPage extends ListPage<ClientRow> {
   private readonly api = inject(Api);
   private readonly router = inject(Router);
   private readonly dialogs = inject(Dialogs);
+  private readonly dialog = inject(MatDialog);
 
   protected fetch(q: string, page: number, size: number): Observable<Page<ClientRow>> {
     return this.api.clients(q, page, size);
@@ -78,6 +84,11 @@ export class ClientsPage extends ListPage<ClientRow> {
 
   protected open(c: ClientRow): void {
     void this.router.navigate(c.manufacturerId ? ['/admin/manufacturers', c.manufacturerId] : ['/admin/users', c.userId]);
+  }
+
+  /** The list may have new clients afterwards. */
+  protected migrate(): void {
+    this.dialog.open(MigrationDialog, { width: '760px', maxWidth: '94vw' }).afterClosed().subscribe(() => this.reload());
   }
 
   /** Legacy order: the login first, then its business details. */

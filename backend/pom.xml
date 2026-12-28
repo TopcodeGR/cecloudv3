@@ -76,10 +76,10 @@
             <artifactId>javase</artifactId>
             <version>${zxing.version}</version>
         </dependency>
-        <!-- source of scripts/migrate-old.sh; driver only, no Spring Data -->
+        <!-- org.bson.Document: the record shape of the oldest CE Cloud in OldImporter; no database driver -->
         <dependency>
             <groupId>org.mongodb</groupId>
-            <artifactId>mongodb-driver-sync</artifactId>
+            <artifactId>bson</artifactId>
         </dependency>
         <!-- S3-compatible object storage (DigitalOcean Spaces in production) -->
         <dependency>

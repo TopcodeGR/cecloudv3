@@ -21,7 +21,7 @@ services:
       tag: '__IMAGE_TAG__'
     # Login sessions are held in memory: keep exactly one instance.
     instance_count: 1
-    instance_size_slug: apps-s-1vcpu-1gb   # as cecloudv2; PDFs and image conversion need the memory
+    instance_size_slug: apps-s-1vcpu-0.5gb   # as cecloudv2; PDFs and image conversion need the memory
     http_port: 8080
     routes:
       - path: /
@@ -51,6 +51,11 @@ services:
       - key: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
         scope: RUN_TIME
         value: "1"
+      # Oldest CE Cloud: database "cecloud" on the same cluster, read by "Migrate old data" in the admin app with
+      # the login above. It takes one more connection for a few seconds while it reads.
+      - key: OLD_DB_URL
+        scope: RUN_TIME
+        value: jdbc:postgresql://${db.HOSTNAME}:${db.PORT}/cecloud?sslmode=require
       # Printed in new QR codes, also while the app still runs without the domain.
       - key: PUBLIC_BASE_URL
         scope: RUN_TIME

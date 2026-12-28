@@ -47,7 +47,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
- * Brings over what is missing from the oldest CE Cloud (Node + MongoDB), and can be run again whenever that
+ * Brings over what is missing from the oldest CE Cloud (Node, now on PostgreSQL), and can be run again whenever that
  * application has new data.
  * <ol>
  * <li>Database step, in one transaction: manufacturers, products (old "machines"), units and declarations
@@ -161,10 +161,16 @@ public class OldImporter {
         this.json = json;
     }
 
-    /** Runs against the configured MongoDB and bucket (profile migration-old). */
+    /** Runs against the configured old database and bucket (profile migration-old). */
     public OldImportReport run() {
+        return run(props.dryRun());
+    }
+
+    /** The same, with the choice between check and import made by the caller (admin app). */
+    public OldImportReport run(boolean dryRun) {
         try (LegacyBucket bucket = new LegacyBucket(props.legacyS3())) {
-            return run(() -> OldSource.mongo(props.mongoUri()), bucket, props.links(), props.dryRun(),
+            return run(() -> OldSource.postgres(props.sourceUrl(), props.sourceUsername(),
+                            props.sourcePassword()), bucket, props.links(), dryRun,
                     props.copyFiles(), props.maxFiles());
         }
     }

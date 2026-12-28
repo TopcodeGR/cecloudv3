@@ -107,5 +107,18 @@ export interface PublicUnit {
   groups: { categoryCode: string; label: Text; files: { id: number; filename: string }[] }[];
 }
 
+export type MigrationSource = 'V2' | 'OLD';
+
+export interface MigrationRow {
+  entity: string; added: number; updated: number; existing: number; leftOut: number; pending: number;
+}
+
+export interface MigrationRun {
+  source: MigrationSource; dryRun: boolean; state: 'RUNNING' | 'DONE' | 'FAILED'; startedAt: string;
+  finishedAt: string | null; rows: MigrationRow[]; issues: { entity: string; legacyId: string; reason: string }[];
+}
+
+export interface MigrationStatus { sources: { source: MigrationSource; available: boolean }[]; run: MigrationRun | null; }
+
 /** Server error body (RFC 9457 ProblemDetail). */
 export interface Problem { status: number; title?: string; detail?: string; code?: string; fields?: Record<string, string>; }

@@ -75,6 +75,40 @@ app:
       secret-key: ${S3_SECRET_KEY:}
   terms:
     url: ${TERMS_URL:}
+  # Import of old data, started from the admin app or by the scripts (docs/MIGRATION.md). A source without an
+  # address is not offered. Sources are only read.
+  migration:
+    source-url: ${LEGACY_DB_URL:}
+    source-username: ${LEGACY_DB_USERNAME:}
+    source-password: ${LEGACY_DB_PASSWORD:}
+    copy-files: ${MIGRATION_COPY_FILES:true}
+    fetch-external-images: ${MIGRATION_FETCH_EXTERNAL_IMAGES:true}
+    dry-run: false
+    report-dir: ${MIGRATION_REPORT_DIR:migration-reports}
+    legacy-s3:
+      # read only: the importer never writes to this bucket
+      endpoint: ${LEGACY_S3_ENDPOINT:https://nyc3.digitaloceanspaces.com}
+      region: ${LEGACY_S3_REGION:nyc3}
+      bucket: ${LEGACY_S3_BUCKET:ce-cloud-s3}
+      access-key: ${LEGACY_S3_ACCESS_KEY:${S3_ACCESS_KEY:}}
+      secret-key: ${LEGACY_S3_SECRET_KEY:${S3_SECRET_KEY:}}
+  old-migration:
+    # the same PostgreSQL server in production, so the same login unless told otherwise
+    source-url: ${OLD_DB_URL:}
+    source-username: ${OLD_DB_USERNAME:${DB_USERNAME:}}
+    source-password: ${OLD_DB_PASSWORD:${DB_PASSWORD:}}
+    dry-run: false
+    copy-files: ${OLD_MIGRATION_COPY_FILES:true}
+    max-files: ${OLD_MIGRATION_MAX_FILES:0}
+    account-links: ${OLD_ACCOUNT_LINKS:}
+    report-dir: ${MIGRATION_REPORT_DIR:migration-reports}
+    legacy-s3:
+      # read only: the importer never writes to this bucket
+      endpoint: ${LEGACY_S3_ENDPOINT:https://nyc3.digitaloceanspaces.com}
+      region: ${LEGACY_S3_REGION:nyc3}
+      bucket: ${LEGACY_S3_BUCKET:ce-cloud-s3}
+      access-key: ${LEGACY_S3_ACCESS_KEY:${S3_ACCESS_KEY:}}
+      secret-key: ${LEGACY_S3_SECRET_KEY:${S3_SECRET_KEY:}}
 
 logging:
   level:

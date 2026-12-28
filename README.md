@@ -48,6 +48,7 @@ docker run -p 8080:8080 --env-file prod.env cecloud-v3
 | `PUBLIC_BASE_URL` | yes | The address printed in QR codes, e.g. `https://v2.cecloud.gr` (keep the legacy host so old codes work) |
 | `TERMS_URL` | yes | Page whose HTML is shown as the terms of use to accept |
 | `BOOTSTRAP_ADMIN_USERNAME`, `BOOTSTRAP_ADMIN_PASSWORD` | first start only | Creates an administrator if none exists. Leave unset when importing legacy data |
+| `LEGACY_DB_URL`, `OLD_DB_URL` | no | Sources of "Migrate old data" in the admin app; see `docs/MIGRATION.md` |
 | `STORAGE_TYPE` | no | `s3` (default) or `filesystem` (`STORAGE_FS_ROOT`, default `/data/blobs`) |
 | `SECURE_COOKIES` | no | `true` (default); set `false` only for plain-http testing |
 | `APP_MAX_FILE_SIZE` | no | Upload limit per file, default `1MB` (as legacy) |

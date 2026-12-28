@@ -123,6 +123,7 @@ How to run it and the full results: `docs/MIGRATION.md`.
 | 2026-12-22 | The owner's logo (`logo.png`, "CE platform by Topcode") replaces the icon and name in the sidebar, login and QR page, always on the navy gradient; its emblem is the favicon. | Its lettering is white and unreadable on a light surface. |
 | 2026-12-19 | The language defaults to the manufacturer's language (legacy setting), then Greek; a choice in the menu is remembered in the browser. | Legacy stored a language per manufacturer; the menu lets the administrator and visitors of the QR page switch too (el/en were both required). |
 | 2026-12-19 | Lists (clients, products) are paged and searched on the server (20/50/100 per page). | 374 clients and 1185 units after migration; paging on the server keeps the screens fast. |
+| 2026-12-28 | Technical file: a category is listed when it has a file or the user may upload to it. Clients no longer see the consultancy's empty categories; administrators, who may upload everywhere, see the whole list. | Owner request. |
 | 2026-12-19 | The public QR page is a mobile-first page without the app shell, with language and theme switches. | It is opened from a phone next to the machine. |
 
 ## Deliberate differences from the legacy app
@@ -162,6 +163,23 @@ See `DISCOVERY.md` → "Legacy bugs and oddities" (B1–B17) for fixes; further 
 | 2026-12-22 | A declaration is imported when it was signed or printed (`productionManager` or `fileCode`). | The old application created an empty one with every unit. |
 | 2026-12-22 | Old units join an existing product only if legal act and standards are equal; otherwise a second product "name (2)" is added. | A declaration prints the product's standards. |
 | 2026-12-22 | Old passwords are not read; new logins get a random one. | They are stored as plain text. |
+
+## Import from the admin app
+
+| Date | Decision | Reason |
+| --- | --- | --- |
+| 2026-12-28 | Button "Μεταφορά παλιών δεδομένων" on the admin's user list: choose v2 or the oldest version, check without saving, import. `POST/GET /api/admin/migration` run the same importers as the scripts, in the background, one at a time. | Owner request. New compared with legacy, which had no import. |
+| 2026-12-28 | Connection details stay in the server's environment; the dialog never asks for or shows them. A source that is not set up cannot be chosen. | They are secrets, and a free address would let the server be pointed at any host. |
+| 2026-12-28 | `MigrationRunner` and `OldMigrationRunner` start by profile, no longer because a source address is set. | The web application now has the address too, and the runners end the process. |
+| 2026-12-28 | The last result is kept in memory. The notes in the dialog are the English lines of the report; the text of an exception is only in the log and report. | One instance only; the reports are written for the administrator, exceptions can contain addresses. |
+
+## The oldest CE Cloud is now on PostgreSQL
+
+| Date | Decision | Reason |
+| --- | --- | --- |
+| 2026-12-28 | `OldImporter` reads the PostgreSQL database `cecloud` (`OLD_DB_URL`); the MongoDB source and driver are removed, only the `bson` library stays for its `Document` type. Import rules and table `old_import` are unchanged. | Owner: the old application moved there. It kept the MongoDB ids and file links, so earlier imports are recognised. |
+| 2026-12-28 | One read-only connection, one snapshot, closed before anything is written; `password_hash` is not selected and new logins still get a random password. | The shared cluster has few free connections. Owner rule on passwords. |
+| 2026-12-28 | `deploy/app.yaml` sets `OLD_DB_URL` to the database `cecloud` on the cluster of v3, with the login of v3. | Same server; no new secret. |
 
 ## Verification
 

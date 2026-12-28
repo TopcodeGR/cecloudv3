@@ -9,6 +9,8 @@ import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -159,6 +161,63 @@ class OldMigrationTest extends IntegrationTest {
         assertThat(third.count("product: deleted in v3, left out")).isEqualTo(1);
         assertThat(jdbc.sql("select standards from product where id = ?").param(target("PRODUCT", m1))
                 .query(String.class).single()).isEqualTo("edited in v3");
+    }
+
+    @Test
+    void readsThePostgresDatabaseOfTheOldApplication() {
+        jdbc.sql("drop database if exists old_fixture").update();
+        jdbc.sql("create database old_fixture").update();
+        var old = JdbcClient.create(new DriverManagerDataSource(databaseUrl("old_fixture"), databaseUser(), databasePassword()));
+        String userId = new ObjectId().toString();
+        String machineId = new ObjectId().toString();
+        String unitId = new ObjectId().toString();
+        String username = unique("pg");
+        String link = "https://ce-cloud-s3.nyc3.digitaloceanspaces.com/legacy/drive/" + userId + "/machines/" + machineId
+                + "/0f8fad5b-d9cb-469f-a165-70867728950e/%CE%A3%CF%87%CE%AD%CE%B4%CE%B9%CE%BF%201.pdf";
+        // same shape as backend/db/schema.sql of the old application
+        for (String sql : new String[]{
+                """
+                create table users (id text primary key, username text not null, password_hash text not null, is_admin boolean,
+                  bussines_name text, afm text, doi text, address text, phone text, email text, logo text, signature text)""",
+                "create table machines (id text primary key, user_id text, name text, type text, serial_number text, standard text, directive text)",
+                """
+                create table machine_files (id bigint generated always as identity, machine_id text not null, file_type text not null,
+                  file_mode text not null, url text not null)""",
+                """
+                create table variable_files (id text primary key, machine_id text not null, position integer not null, serial_number text,
+                  declaration_issue_date timestamptz, declaration_production_date timestamptz,
+                  declaration_production_manager text, declaration_file_code text)""",
+                "insert into users (id, username, password_hash, is_admin, bussines_name) values ('" + userId + "', '" + username + "', 'x', null, 'ΠΑΛΙΑ ΑΕ')",
+                "insert into users (id, username, password_hash, is_admin) values ('" + new ObjectId() + "', '" + unique("boss") + "', 'x', true)",
+                "insert into machines values ('" + machineId + "', '" + userId + "', 'Πρέσα', 'Τ1', null, 'EN 1', null)",
+                "insert into machine_files (machine_id, file_type, file_mode, url) values ('" + machineId + "', 'manualFiles', 'designs', '" + link + "')",
+                "insert into variable_files values ('" + unitId + "', '" + machineId + "', 0, 'S-1', '2023-03-31T22:30:00Z', null, 'Α. Τεχνίτης', null), "
+                        + "('" + new ObjectId() + "', '" + machineId + "', 1, 'S-2', now(), now(), null, null)"}) {
+            old.sql(sql).update();
+        }
+        bucket.put("legacy/drive/" + userId + "/machines/" + machineId + "/0f8fad5b-d9cb-469f-a165-70867728950e/Σχέδιο 1.pdf",
+                "%PDF".getBytes(StandardCharsets.UTF_8));
+
+        OldSource source = OldSource.postgres(databaseUrl("old_fixture"), databaseUser(), databasePassword());
+        assertThat(source.users().toString()).doesNotContain("password");
+        users.addAll(source.users());
+        machines.addAll(source.machines());
+        OldImportReport r = run(false);
+
+        assertThat(r.count("manufacturer: added")).isEqualTo(1);
+        assertThat(r.count("manufacturer: unclear, left out")).as("administrator").isEqualTo(1);
+        assertThat(r.count("unit: added")).isEqualTo(2);
+        assertThat(r.count("declaration: added")).isEqualTo(1);
+        assertThat(jdbc.sql("""
+                select p.name || '|' || u.serial_number || '|' || d.issue_date || '|' || d.signatory_name from declaration d
+                join product_unit u on u.id = d.unit_id join product p on p.id = u.product_id
+                where u.id = (select target_id from old_import where entity = 'UNIT' and old_id = ?)""")
+                .param(unitId).query(String.class).single()).isEqualTo("Πρέσα Τ1|S-1|2023-04-01|Α. Τεχνίτης");
+        assertThat(jdbc.sql("""
+                select t.original_filename || '|' || c.code from technical_document t join document_category c on c.id = t.category_id
+                where t.product_id = (select target_id from old_import where entity = 'PRODUCT' and old_id = ?)""")
+                .param(machineId).query(String.class).single()).isEqualTo("Σχέδιο 1.pdf|DESIGNS");
+        assertThat(run(false).count("unit: added")).isZero();
     }
 
     @Test

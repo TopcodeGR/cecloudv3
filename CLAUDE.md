@@ -38,7 +38,7 @@ Discovery (glossary, legacy bugs): `docs/DISCOVERY.md`.
 - API end-to-end check: `scripts/api-e2e.sh` (creates and deletes its own client)
 - Migration: `docs/MIGRATION.md` (`scripts/restore-legacy.sh`, then profile `dev,migration`)
 - Import from v2 (PostgreSQL, repeatable): `scripts/migrate-v2.sh --dry-run`, then without it
-- Import from the oldest version (MongoDB, repeatable): `scripts/migrate-old.sh --dry-run`, then without it
+- Import from the oldest version (PostgreSQL database `cecloud`, repeatable): `scripts/migrate-old.sh --dry-run`, then without it
 - Frontend: `cd frontend && npm start` → http://localhost:4310 (proxy `/api` → 18180)
 - Tests: `cd backend && mvn test` (Testcontainers, needs Docker); `cd frontend && npm test`
 - Browser walk-through: `cd frontend && node e2e/walkthrough.mjs [baseUrl]` (installed Chrome via playwright-core;

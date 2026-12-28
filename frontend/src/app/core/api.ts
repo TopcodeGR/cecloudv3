@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
   ClientRow, Declaration, DeclarationDefaults, DeclarationSave, DocItem, FieldDef, LegalAct, Manufacturer,
-  ManufacturerSave, Me, Page, Product, ProductListItem, ProductSave, PublicUnit, TechnicalFile, Terms, Unit, UserView,
+  ManufacturerSave, Me, MigrationSource, MigrationStatus, Page, Product, ProductListItem, ProductSave, PublicUnit, TechnicalFile, Terms, Unit, UserView,
 } from './models';
 
 /** Every HTTP call of the app. Downloads are plain links (same origin, session cookie), see the `*Url` helpers. */
@@ -56,6 +56,12 @@ export class Api {
   }
   saveDefaults(id: number, body: DeclarationDefaults): Observable<DeclarationDefaults> {
     return this.http.put<DeclarationDefaults>(`/api/admin/manufacturers/${id}/declaration-defaults`, body);
+  }
+
+  // ------------------------------------------------------------------ administrator: import of old data
+  migration(): Observable<MigrationStatus> { return this.http.get<MigrationStatus>('/api/admin/migration'); }
+  startMigration(source: MigrationSource, dryRun: boolean): Observable<MigrationStatus> {
+    return this.http.post<MigrationStatus>('/api/admin/migration', { source, dryRun });
   }
 
   // ------------------------------------------------------------------ products (admin and tenant)
