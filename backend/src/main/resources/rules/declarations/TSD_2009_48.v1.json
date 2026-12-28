@@ -1,0 +1,115 @@
+{
+  "legalAct": "TSD_2009_48",
+  "version": 1,
+  "validFrom": "2025-01-01",
+  "validTo": null,
+  "source": "Legacy CE Cloud v2 template 'toys-safety-directive.hbs' (live S3 copy, 2026-12-19), text preserved verbatim",
+  "title": {
+    "el": "EE Δήλωση Συμμόρφωσης",
+    "en": "EU Declaration of Conformity"
+  },
+  "ceMark": true,
+  "fields": [
+    {
+      "code": "accreditedBody",
+      "type": "LONG_TEXT",
+      "maxLength": 1000,
+      "required": false,
+      "label": {
+        "el": "Διαπιστευμένος / κοινοποιημένος οργανισμός",
+        "en": "Accredited / notified body"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "kind": "MANUFACTURER",
+      "label": {
+        "el": "Όνομα και διεύθυνση του κατασκευαστή ή του εξουσιοδοτημένου αντιπροσώπου:",
+        "en": "Name and address of the manufacturer or his authorized representative:"
+      },
+      "layout": "STACKED",
+      "box": "LINE"
+    },
+    {
+      "number": 2,
+      "kind": "STATEMENT",
+      "label": {
+        "el": "Η παρούσα δήλωση συμμόρφωσης εκδίδεται υπό την αποκλειστική ευθύνη του κατασκευαστή",
+        "en": "This declaration of conformity is issued under the sole responsibility of the manufacturer."
+      }
+    },
+    {
+      "number": 3,
+      "kind": "PRODUCT_NAME",
+      "label": {
+        "el": "Ονομασία προϊόντος",
+        "en": "Product name"
+      },
+      "layout": "INLINE",
+      "box": "LINE"
+    },
+    {
+      "number": 4,
+      "kind": "TYPE_SERIAL",
+      "label": {
+        "el": "Tύπος-Αριθμός σειράς",
+        "en": "Type-Serial number"
+      },
+      "layout": "INLINE",
+      "box": "LINE"
+    },
+    {
+      "number": 5,
+      "kind": "LEGISLATION",
+      "label": {
+        "el": "Το αντικέιμενο της δήλωσης που περιγράφηκε παραπάνω είναι εναρμονισμένο με την σχετική κοινοτική νομοθεσία",
+        "en": "The object of the declaration described above is in conformity with the relevant Union harmonisation legislation"
+      },
+      "layout": "STACKED",
+      "box": "56px"
+    },
+    {
+      "number": 6,
+      "kind": "STANDARDS",
+      "label": {
+        "el": "Αναφορές στα σχετικά εναρμονισμένα πρότυπα που χρησιμοποιούνται ή σε άλλες τεχνικές προδιαγραφές σε σχέση με τα οποία δηλώνεται η συμμόρφωση",
+        "en": "References to the relevant harmonised standards used or references to the other technical specifications in relation to which conformity is declared:"
+      },
+      "layout": "STACKED",
+      "box": "80px"
+    },
+    {
+      "number": 7,
+      "kind": "FIELD",
+      "field": "accreditedBody",
+      "label": {
+        "el": "Διαπιστευμένος-Κοινοποιημένος Οργανισμός ( ονομασία-αρ.διαπίστευσης) που διενήργησε έλεγχο και εξέδωσε πιστοποιητικό (αρ.) για την αξιολόγηση της συμμόρφωσης",
+        "en": "Accredited - Notified Body (name - accreditation number) which carried out the verification and issued a certificate (no.) for the assessment of conformity"
+      },
+      "layout": "STACKED",
+      "box": "64px"
+    },
+    {
+      "number": 8,
+      "kind": "SIGNATURE",
+      "label": {
+        "el": "Πρόσθετες Πληροφορίες",
+        "en": "Additional Information"
+      },
+      "compilerLabel": {
+        "el": "Όνομα και διεύθυνση του εξουσιοδοτημένου να καταρτίσει τον τεχνικό φάκελο",
+        "en": "name and address of the person authorised to compile the technical file"
+      },
+      "signedForLabel": {
+        "el": "Υπογραφή για λογαριασμό και εξ ονόματος του κατασκευαστή",
+        "en": "Signed and of behalf of manufacture"
+      },
+      "placeDateLabel": {
+        "el": "Τόπος & ημερομηνία",
+        "en": "Place & date"
+      }
+    }
+  ]
+}

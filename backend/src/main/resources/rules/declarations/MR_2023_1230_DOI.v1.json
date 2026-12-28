@@ -1,0 +1,109 @@
+{
+  "legalAct": "MR_2023_1230_DOI",
+  "version": 1,
+  "validFrom": "2025-01-01",
+  "validTo": null,
+  "source": "Legacy CE Cloud v2 template 'machinery-regulation-declaration-of-incorporation.hbs' (live S3 copy, 2026-12-19), text preserved verbatim",
+  "title": {
+    "el": "EE Δήλωση Ενσωμάτωσης",
+    "en": "EU Declaration of Incorporation"
+  },
+  "ceMark": false,
+  "fields": [],
+  "sections": [
+    {
+      "number": 1,
+      "kind": "MANUFACTURER",
+      "label": {
+        "el": "Όνομα και διεύθυνση του κατασκευαστή ή του εξουσιοδοτημένου αντιπροσώπου:",
+        "en": "Name and address of the manufacturer or his authorized representative:"
+      },
+      "layout": "STACKED",
+      "box": "LINE"
+    },
+    {
+      "number": 2,
+      "kind": "STATEMENT",
+      "label": {
+        "el": "Η παρούσα δήλωση συμμόρφωσης εκδίδεται υπό την αποκλειστική ευθύνη του κατασκευαστή",
+        "en": "This declaration of conformity is issued under the sole responsibility of the manufacturer."
+      }
+    },
+    {
+      "number": 3,
+      "kind": "PRODUCT_NAME",
+      "label": {
+        "el": "Ονομασία προϊόντος",
+        "en": "Product name"
+      },
+      "layout": "INLINE",
+      "box": "LINE"
+    },
+    {
+      "number": 4,
+      "kind": "TYPE_SERIAL",
+      "label": {
+        "el": "Tύπος-Αριθμός σειράς",
+        "en": "Type-Serial number"
+      },
+      "layout": "INLINE",
+      "box": "LINE"
+    },
+    {
+      "number": 5,
+      "kind": "LEGISLATION",
+      "label": {
+        "el": "Tο αντικείμενο της δήλωσης που περιεγράφηκε παραπάνω εφαρμόζει και πληροί τις βασικές απαιτήσεις υγείας και ασφάλειας που περιέχονται στο παράρτημα III του κανονισμού (ΕΕ) 2023/1230 του Ευρωπαϊκού Κοινοβουλίου και του Συμβουλίου και ότι η σχετική τεχνική τεκμηρίωση έχει συνταχθεί σύμφωνα με το παράρτημα IV μέρος B του παραπάνω αναφερόμενου κανονισμού.",
+        "en": "The object of the declaration described above applies and meets the essential health and safety requirements set out in Annex III to Regulation (EU) 2023/1230 of the European Parliament and of the Council, and that the relevant technical documentation has been drawn up in accordance with Annex IV, Part B, of the above-mentioned Regulation."
+      },
+      "layout": "STACKED",
+      "box": "56px"
+    },
+    {
+      "number": 6,
+      "kind": "STANDARDS",
+      "label": {
+        "el": "Αναφορές στα σχετικά εναρμονισμένα πρότυπα που χρησιμοποιούνται ή σε άλλες τεχνικές προδιαγραφές σε σχέση με τα οποία δηλώνεται η συμμόρφωση",
+        "en": "References to the relevant harmonised standards used or references to the other technical specifications in relation to which conformity is declared:"
+      },
+      "layout": "STACKED",
+      "box": "80px"
+    },
+    {
+      "number": 7,
+      "kind": "STATEMENT",
+      "label": {
+        "el": "Ο κατασκευαστής αναλαμβάνει την υποχρέωση διαβίβασης, μετά από δεόντως αιτιολογημένο αίτημα των εθνικών αρχών, των σχετικών πληροφοριών σε ό,τι αφορά το εν λόγω ημιτελές μηχάνημα. Η ανάληψη υποχρέωσης περιλαμβάνει τους όρους διαβίβασης, χωρίς να θίγει τα δικαιώματα διανοητικής ιδιοκτησίας του κατασκευαστή του ημιτελούς μηχανήματος.",
+        "en": "The manufacturer undertakes to transmit, upon a duly substanated request from the naonal authories, the relevant information concerning the partly completed machinery in question. This undertaking shall include the conditions for transmission, without prejudice to the intellectual property rights of the manufacturer of the partly completed machinery."
+      }
+    },
+    {
+      "number": 8,
+      "kind": "STATEMENT",
+      "label": {
+        "el": "Το ημιτελές μηχάνημα δεν θα τεθεί σε λειτουργία έως ότου το τελικό μηχάνημα στο οποίο πρόκειται να ενσωματωθεί δηλωθεί ως σύμφωνο με τον παρόντα κανονισμό.",
+        "en": "The incomplete machine shall not be put into service unl the final machine into which it is to be incorporated is declared to be in accordance with this regulation."
+      }
+    },
+    {
+      "number": 9,
+      "kind": "SIGNATURE",
+      "label": {
+        "el": "Πρόσθετες Πληροφορίες",
+        "en": "Additional Information"
+      },
+      "compilerLabel": {
+        "el": "Όνομα και διεύθυνση του εξουσιοδοτημένου να καταρτίσει τον τεχνικό φάκελο",
+        "en": "name and address of the person authorised to compile the technical file"
+      },
+      "signedForLabel": {
+        "el": "Υπογραφή για λογαριασμό και εξ ονόματος του κατασκευαστή",
+        "en": "Signed and of behalf of manufacture"
+      },
+      "placeDateLabel": {
+        "el": "Τόπος & ημερομηνία",
+        "en": "Place & date"
+      }
+    }
+  ]
+}

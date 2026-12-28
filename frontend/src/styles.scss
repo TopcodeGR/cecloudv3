@@ -1,0 +1,191 @@
+// CE Cloud design system. Every colour, depth and shape comes from the tokens below (light-dark()),
+// so the dark theme comes for free. Brand: CE Cloud navy #132845, blue #08486E, light blue #B7CBD8,
+// yellow #FFD554 (from v2.cecloud.gr). Components never use hex colours.
+@use '@angular/material' as mat;
+
+html {
+  scroll-padding-top: 72px; /* keep scrolled-to content clear of the sticky top bar */
+  color-scheme: light dark;
+  @include mat.theme((
+    color: (primary: mat.$azure-palette, tertiary: mat.$yellow-palette, theme-type: color-scheme),
+    typography: (plain-family: 'Inter', brand-family: 'Inter'),
+    density: -1,
+  ));
+}
+html.light { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+:root {
+  --app-brand: light-dark(#132845, #9fc3e6);
+  --app-brand-2: light-dark(#08486e, #6fb2db);
+  --app-accent: #ffd554;
+  --app-paper: #ffffff; /* print surfaces (logos, signatures, declarations) are always white */
+  --app-on-gradient: #ffffff;
+  --app-canvas: light-dark(#eef2f6, #0a1119);
+  --app-card: light-dark(#ffffff, #111a25);
+  --app-card-raised: light-dark(#ffffff, #17222f);
+  --app-border: light-dark(rgb(19 40 69 / 8%), rgb(255 255 255 / 7%));
+  --app-border-strong: light-dark(rgb(19 40 69 / 16%), rgb(255 255 255 / 14%));
+  --app-input: light-dark(#ffffff, #0d151f);
+  --app-hover: light-dark(rgb(19 40 69 / 4.5%), rgb(255 255 255 / 4.5%));
+  --app-text: light-dark(#14202e, #e4ebf2);
+  --app-muted: light-dark(#5a6878, #98a6b6);
+  --app-highlight: light-dark(rgb(255 255 255 / 90%), rgb(255 255 255 / 5%));
+  --app-shadow-1: light-dark(0 1px 2px rgb(19 40 69 / 8%), 0 1px 2px rgb(0 0 0 / 50%)),
+                  light-dark(0 4px 14px rgb(19 40 69 / 7%), 0 6px 18px rgb(0 0 0 / 45%));
+  --app-shadow-2: light-dark(0 2px 4px rgb(19 40 69 / 9%), 0 2px 4px rgb(0 0 0 / 50%)),
+                  light-dark(0 12px 30px rgb(19 40 69 / 10%), 0 14px 34px rgb(0 0 0 / 50%));
+  --app-shadow-3: light-dark(0 4px 8px rgb(19 40 69 / 10%), 0 4px 8px rgb(0 0 0 / 55%)),
+                  light-dark(0 24px 60px rgb(19 40 69 / 16%), 0 28px 64px rgb(0 0 0 / 55%));
+  --app-gradient: light-dark(linear-gradient(135deg, #132845 0%, #08486e 58%, #0d6c94 100%),
+                             linear-gradient(135deg, #1b3a63 0%, #0b5a8a 58%, #1484ad 100%));
+  --app-glass: light-dark(rgb(255 255 255 / 72%), rgb(17 26 37 / 72%));
+  --app-band: light-dark(#b7cbd8, #24384d);
+  --ok-bg: light-dark(#ddf3e4, rgb(64 192 110 / 16%));
+  --ok-fg: light-dark(#14532d, #9be3b4);
+  --warn-bg: light-dark(#fff1c7, rgb(255 213 84 / 16%));
+  --warn-fg: light-dark(#6b4a00, #ffe08a);
+  --bad-bg: light-dark(#fde2e1, rgb(240 90 80 / 16%));
+  --bad-fg: light-dark(#8a1c14, #ffaaa3);
+  --neutral-bg: light-dark(rgb(19 40 69 / 7%), rgb(255 255 255 / 8%));
+  --neutral-fg: light-dark(#334255, #c4cfdb);
+  --app-radius: 20px;
+  --app-radius-sm: 12px;
+
+  @include mat.form-field-overrides((
+    outlined-container-shape: 12px,
+    filled-container-shape: 12px,
+  ));
+  @include mat.button-overrides((
+    filled-container-shape: 12px,
+    outlined-container-shape: 12px,
+    protected-container-shape: 12px,
+    text-container-shape: 12px,
+    tonal-container-shape: 12px,
+  ));
+  @include mat.dialog-overrides((
+    container-shape: 24px,
+    container-color: var(--app-card-raised),
+  ));
+  @include mat.menu-overrides((
+    container-color: var(--app-card-raised),
+    container-shape: 12px,
+  ));
+  @include mat.select-overrides((
+    panel-background-color: var(--app-card-raised),
+  ));
+  @include mat.paginator-overrides((container-background-color: transparent));
+  @include mat.snack-bar-overrides((
+    container-shape: 12px,
+  ));
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--app-text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, light-dark(rgb(8 72 110 / 14%), rgb(8 72 110 / 22%)), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, light-dark(rgb(13 108 148 / 10%), rgb(13 108 148 / 16%)), transparent 60%),
+    var(--app-canvas);
+  background-attachment: fixed;
+}
+a { color: var(--app-brand-2); }
+/* the logo has white lettering: only on --app-gradient */
+.brand-logo { display: block; width: auto; height: auto; max-width: 100%; }
+
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+// ---------------------------------------------------------------------------------------- layout
+.page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 28px 48px;
+  animation: page-in 0.28s ease-out both;
+}
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .page { animation: none; } }
+
+.page-header {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 20px;
+  h1 { font-size: 28px; line-height: 36px; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+  .crumbs { color: var(--app-muted); font-size: 13px; margin-bottom: 4px; a { color: inherit; } }
+}
+.card {
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-1), inset 0 1px 0 var(--app-highlight);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  h2 { font-size: 17px; font-weight: 650; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+  &.accent { border-top: 4px solid transparent; border-image: var(--app-gradient) 1; border-image-slice: 1 0 0 0; }
+}
+.card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 12px; h2 { margin: 0; } }
+.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 8px;
+  mat-form-field { min-width: 280px; } }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px;
+  .wide { grid-column: 1 / -1; } }
+.actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.muted { color: var(--app-muted); }
+.small { font-size: 13px; }
+.empty { text-align: center; color: var(--app-muted); padding: 32px 16px; }
+.mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 13px; }
+.spacer { flex: 1; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0;
+  dt { color: var(--app-muted); } dd { margin: 0; white-space: pre-line; } }
+
+// ---------------------------------------------------------------------------------------- tables
+.table-wrap { overflow-x: auto; }
+table.data {
+  width: 100%; border-collapse: collapse;
+  th {
+    text-align: left; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--app-muted); padding: 10px 12px; border-bottom: 1px solid var(--app-border-strong); white-space: nowrap;
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--app-border); vertical-align: middle; }
+  tr.link { cursor: pointer; }
+  tbody tr:hover td { background: var(--app-hover); }
+  td.num, th.num { text-align: right; }
+  td.icons { white-space: nowrap; text-align: right; width: 1%; }
+  .row-actions { display: inline-flex; gap: 6px; align-items: center; justify-content: flex-end; }
+}
+
+// ---------------------------------------------------------------------------------------- chips
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; white-space: nowrap; line-height: 20px;
+  &::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  &.ok { background: var(--ok-bg); color: var(--ok-fg); }
+  &.warn { background: var(--warn-bg); color: var(--warn-fg); }
+  &.bad { background: var(--bad-bg); color: var(--bad-fg); }
+  &.neutral { background: var(--neutral-bg); color: var(--neutral-fg); }
+}
+.alert {
+  border-radius: var(--app-radius-sm); padding: 12px 16px; margin-bottom: 16px; display: flex; gap: 10px;
+  align-items: flex-start;
+  &.warn { background: var(--warn-bg); color: var(--warn-fg); }
+  &.bad { background: var(--bad-bg); color: var(--bad-fg); }
+  &.info { background: var(--neutral-bg); color: var(--neutral-fg); }
+}
+
+// ---------------------------------------------------------------------------------------- buttons
+.btn-gradient.mat-mdc-unelevated-button:not(:disabled) {
+  background: var(--app-gradient);
+  color: var(--app-on-gradient);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  &:hover { transform: translateY(-1px); box-shadow: var(--app-shadow-2); }
+}
+
+mat-form-field { width: 100%; }
+.mat-mdc-form-field-subscript-wrapper { min-height: 20px; }
+
+// print / paper surfaces are always light
+@media print {
+  html { color-scheme: light !important; }
+  body { background: #fff; }
+}

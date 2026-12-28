@@ -1,0 +1,99 @@
+# DigitalOcean App Platform spec for cecloudv3 (CE Cloud v3). A template: deploy/deploy.sh fills the __NAME__
+# markers and drops the ">>> x ... <<< x" blocks that do not apply. No secret is ever written in this file.
+name: cecloudv3
+region: fra
+
+# >>> domain
+domains:
+  # The host printed in every QR code, so v3 must take over exactly this one. Until go-live it belongs to the
+  # app "cecloudv2"; deploy.sh refuses to use it while another app holds it (deploy --without-domain until then).
+  # cecloud.gr uses DigitalOcean DNS: App Platform creates the record and the TLS certificate.
+  - domain: v2.cecloud.gr
+    type: PRIMARY
+    zone: cecloud.gr
+# <<< domain
+
+services:
+  - name: web
+    image:
+      registry_type: DOCR          # the registry in the same DigitalOcean account
+      repository: cecloudv3
+      tag: '__IMAGE_TAG__'
+    # Login sessions are held in memory: keep exactly one instance.
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-1gb   # as cecloudv2; PDFs and image conversion need the memory
+    http_port: 8080
+    routes:
+      - path: /
+    health_check:
+      http_path: /actuator/health
+      initial_delay_seconds: 60    # JVM start + Flyway migrate + rule files
+      period_seconds: 15
+      timeout_seconds: 5
+      failure_threshold: 6
+    envs:
+      - key: DB_URL
+        scope: RUN_TIME
+        value: jdbc:postgresql://${db.HOSTNAME}:${db.PORT}/${db.DATABASE}?sslmode=require
+      - key: DB_USERNAME
+        scope: RUN_TIME
+        value: ${db.USERNAME}
+      - key: DB_PASSWORD
+        scope: RUN_TIME
+        type: SECRET
+        value: ${db.PASSWORD}
+      # The cluster (1 node, 1 GB) allows 22 connections: cecloudv2 uses 10, asrv3 4, topenergyv2 3, DigitalOcean's
+      # agent 1. That leaves 4 until cecloudv2 is retired, and during a deploy the old and the new container are
+      # both connected: 2 each. Raise it once cecloudv2 is gone.
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        scope: RUN_TIME
+        value: "2"
+      - key: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+        scope: RUN_TIME
+        value: "1"
+      # Printed in new QR codes, also while the app still runs without the domain.
+      - key: PUBLIC_BASE_URL
+        scope: RUN_TIME
+        value: https://v2.cecloud.gr
+      # The same document as in cecloudv2. It is in the legacy bucket: move it before that bucket is retired.
+      - key: TERMS_URL
+        scope: RUN_TIME
+        value: https://ce-cloud-s3.nyc3.digitaloceanspaces.com/terms.txt
+      - key: S3_ENDPOINT
+        scope: RUN_TIME
+        value: https://fra1.digitaloceanspaces.com
+      - key: S3_REGION
+        scope: RUN_TIME
+        value: fra1
+      - key: S3_BUCKET
+        scope: RUN_TIME
+        value: ce-cloud-v3
+      - key: S3_ACCESS_KEY
+        scope: RUN_TIME
+        type: SECRET
+        value: '__S3_ACCESS_KEY__'
+      - key: S3_SECRET_KEY
+        scope: RUN_TIME
+        type: SECRET
+        value: '__S3_SECRET_KEY__'
+      # >>> bootstrap
+      # First administrator, created at startup only while no administrator exists. Not needed when the v2 data
+      # is imported: the v2 administrators come with it.
+      - key: BOOTSTRAP_ADMIN_USERNAME
+        scope: RUN_TIME
+        value: '__BOOTSTRAP_ADMIN_USERNAME__'
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        scope: RUN_TIME
+        type: SECRET
+        value: '__BOOTSTRAP_ADMIN_PASSWORD__'
+      # <<< bootstrap
+
+databases:
+  # The existing managed cluster, shared with cecloudv2, asrv3 and topenergyv2. deploy.sh creates the database
+  # "cecloudv3" on it if it is missing; the v2 database "cecloudv2" is not touched.
+  - name: db
+    engine: PG
+    production: true
+    cluster_name: db-postgresql-fra1-02293
+    db_name: cecloudv3
+    db_user: doadmin

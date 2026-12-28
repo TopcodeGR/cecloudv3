@@ -1,0 +1,21 @@
+# Local development only. Postgres is bound to 127.0.0.1 on a non-default port.
+name: cecloud-v3
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: cecloud
+      POSTGRES_USER: cecloud
+      POSTGRES_PASSWORD: cecloud-dev
+    ports:
+      - "127.0.0.1:5447:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./docker/init-legacy-db.sql:/docker-entrypoint-initdb.d/10-legacy-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cecloud -d cecloud"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  db-data:

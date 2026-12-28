@@ -1,0 +1,68 @@
+# Builds the cecloudv3 image (docker/Dockerfile: Angular SPA + Spring Boot in one jar) and pushes it to the
+# DigitalOcean Container Registry. Deploying is a separate, manual step: deploy/deploy.sh <tag>.
+#
+# Repository secrets (the same names the legacy workflow uses):
+#   DOCKER_URL       registry path, e.g. registry.digitalocean.com/<registry-name>
+#   DOCKER_USER      a DigitalOcean API token (DOCR accepts the token as both user and password)
+#   DOCKER_PASSWORD  the same token
+name: Build image
+
+on:
+  release:
+    types: [released]          # tag v1.2.3 -> image cecloudv3:v1.2.3
+  workflow_dispatch:           # manual run -> image cecloudv3:sha-<short sha>
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-image-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and push
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out the image tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            echo "tag=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to the registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ secrets.DOCKER_URL }}
+          username: ${{ secrets.DOCKER_USER }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          platforms: linux/amd64
+          push: true
+          provenance: false     # App Platform expects a plain image manifest
+          tags: |
+            ${{ secrets.DOCKER_URL }}/cecloudv3:${{ steps.tag.outputs.tag }}
+            ${{ secrets.DOCKER_URL }}/cecloudv3:latest
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Summary
+        run: |
+          echo "Pushed \`cecloudv3:${{ steps.tag.outputs.tag }}\`." >> "$GITHUB_STEP_SUMMARY"
+          echo "Deploy with: \`deploy/deploy.sh ${{ steps.tag.outputs.tag }}\`" >> "$GITHUB_STEP_SUMMARY"

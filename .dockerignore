@@ -1,0 +1,15 @@
+# Never send secrets, legacy data or build output to the Docker daemon
+**/.env*
+*.dump
+*.dump.*
+migration-reports/
+screenshots/
+data/
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+*.log
+.dev-backend.pid
+.idea/
+.vscode/

@@ -1,0 +1,136 @@
+{
+  "legalAct": "RED_2014_53",
+  "version": 1,
+  "validFrom": "2025-01-01",
+  "validTo": null,
+  "source": "Legacy CE Cloud v2 template 'radio-equiment-directive.hbs' (live S3 copy, 2026-12-19), text preserved verbatim",
+  "title": {
+    "el": "EE Δήλωση Συμμόρφωσης",
+    "en": "EU Declaration of Conformity"
+  },
+  "ceMark": true,
+  "fields": [
+    {
+      "code": "accreditedBody",
+      "type": "LONG_TEXT",
+      "maxLength": 1000,
+      "required": false,
+      "label": {
+        "el": "Διαπιστευμένος / κοινοποιημένος οργανισμός",
+        "en": "Accredited / notified body"
+      }
+    },
+    {
+      "code": "accessoriesDescription",
+      "type": "LONG_TEXT",
+      "maxLength": 1000,
+      "required": false,
+      "label": {
+        "el": "Περιγραφή παρελκομένων και εξαρτημάτων",
+        "en": "Description of accessories and components"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "kind": "MANUFACTURER",
+      "label": {
+        "el": "Όνομα και διεύθυνση του κατασκευαστή ή του εξουσιοδοτημένου αντιπροσώπου:",
+        "en": "Name and address of the manufacturer or his authorized representative:"
+      },
+      "layout": "STACKED",
+      "box": "LINE"
+    },
+    {
+      "number": 2,
+      "kind": "STATEMENT",
+      "label": {
+        "el": "Η παρούσα δήλωση συμμόρφωσης εκδίδεται υπό την αποκλειστική ευθύνη του κατασκευαστή",
+        "en": "This declaration of conformity is issued under the sole responsibility of the manufacturer."
+      }
+    },
+    {
+      "number": 3,
+      "kind": "PRODUCT_NAME",
+      "label": {
+        "el": "Ονομασία προϊόντος",
+        "en": "Product name"
+      },
+      "layout": "INLINE",
+      "box": "LINE"
+    },
+    {
+      "number": 4,
+      "kind": "TYPE_SERIAL",
+      "label": {
+        "el": "Tύπος-Αριθμός σειράς",
+        "en": "Type-Serial number"
+      },
+      "layout": "INLINE",
+      "box": "LINE"
+    },
+    {
+      "number": 5,
+      "kind": "LEGISLATION",
+      "label": {
+        "el": "Tο αντικείμενο της δήλωσης που περιγράφηκε παραπάνω είναι εναρμονισμένο με τη σχετική ενωσιακή νομοθεσία",
+        "en": "The object of the declaration described above is in conformity with the relevant Union harmonisation on legislation"
+      },
+      "layout": "STACKED",
+      "box": "56px"
+    },
+    {
+      "number": 6,
+      "kind": "STANDARDS",
+      "label": {
+        "el": "Αναφορές στα σχετικά εναρμονισμένα πρότυπα που χρησιμοποιούνται ή σε άλλες τεχνικές προδιαγραφές σε σχέση με τα οποία δηλώνεται η συμμόρφωση",
+        "en": "References to the relevant harmonised standards used or references to the other technical specifications in relation to which conformity is declared:"
+      },
+      "layout": "STACKED",
+      "box": "80px"
+    },
+    {
+      "number": 7,
+      "kind": "FIELD",
+      "field": "accreditedBody",
+      "label": {
+        "el": "Διαπιστευμένος-Κοινοποιημένος Οργανισμός (ονομασία-αρ.διαπίστευσης) που διενήργησε έλεγχο και εξέδωσε πιστοποιητικό (αρ.) για την αξιολόγηση της συμμόρφωσης",
+        "en": "Accredited - Notified Body (name - accreditation number) which carried out the verification and issued a certificate (no.) for the assessment of conformity"
+      },
+      "layout": "STACKED",
+      "box": "40px"
+    },
+    {
+      "number": 8,
+      "kind": "FIELD",
+      "field": "accessoriesDescription",
+      "label": {
+        "el": "Περιγραφή των παρελκομένων και εξαρτημάτων, συμπεριλαμβανομένου του λογισμικού, που επιτρέπουν στον ραδιο-εξοπλισμό να λειτουργεί όπως προβλέπεται και που καλύπτονται από την δήλωση συμμόρφωσης:",
+        "en": "Description of the accessories and components, including software, that enable the radio equipment to function as intended and that are covered by the declaration of conformity:"
+      },
+      "layout": "STACKED",
+      "box": "40px"
+    },
+    {
+      "number": 9,
+      "kind": "SIGNATURE",
+      "label": {
+        "el": "Πρόσθετες Πληροφορίες",
+        "en": "Additional Information"
+      },
+      "compilerLabel": {
+        "el": "Όνομα και διεύθυνση του εξουσιοδοτημένου να καταρτίσει τον τεχνικό φάκελο",
+        "en": "name and address of the person authorised to compile the technical file"
+      },
+      "signedForLabel": {
+        "el": "Υπογραφή για λογαριασμό και εξ ονόματος του κατασκευαστή",
+        "en": "Signed and of behalf of manufacture"
+      },
+      "placeDateLabel": {
+        "el": "Τόπος & ημερομηνία",
+        "en": "Place & date"
+      }
+    }
+  ]
+}

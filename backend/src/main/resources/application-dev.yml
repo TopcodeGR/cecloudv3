@@ -1,0 +1,20 @@
+# Local development: compose Postgres on 127.0.0.1:5447, files under v3/data, plain-http cookies.
+spring:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5447/cecloud
+    username: cecloud
+    password: cecloud-dev
+server:
+  port: 18180
+  servlet:
+    session:
+      cookie:
+        secure: false
+app:
+  public-base-url: http://localhost:4310
+  bootstrap-admin:
+    username: admin
+    password: dev-Passw0rd-2026
+  storage:
+    type: ${STORAGE_TYPE:filesystem}
+    fs-root: ../data/blobs

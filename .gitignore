@@ -1,0 +1,22 @@
+# Legacy dumps hold real personal data: never commit
+*.dump
+*.dump.*
+/migration-reports/
+# Build output
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+# Local storage of uploaded files in dev
+/data/
+# Screenshots and test artefacts
+/screenshots/tmp/
+*.log
+.idea/
+.vscode/
+
+# Local secrets (S3 credentials)
+.env.local
+.env*.local
+.dev-backend.pid
+backend-run.log
